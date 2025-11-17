@@ -1,0 +1,4 @@
+JWT_SECRET = Base64Secret
+DATABASE_URL = jdbc:postgresql://localhost:4242
+DATABASE_USERNAME = admin
+DATABASE_PASSWORD = admin
