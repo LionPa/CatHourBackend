@@ -37,3 +37,6 @@ out/
 .vscode/
 src/main/resources/.env
 env.properties
+Dockerfile
+docker-compose.yml
+Dockerfile

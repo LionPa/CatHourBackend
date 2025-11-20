@@ -27,14 +27,19 @@ public class CatListing {
 
     public String description;
 
+    @ElementCollection(fetch = FetchType.EAGER)
+    public List<CatProperty> catProperties = new ArrayList<>();
+
     @JdbcTypeCode(Types.ARRAY)
+    @Column(length = Short.MAX_VALUE * 2)
     public List<String> photoUrls = new ArrayList<>();
 
     public Integer pricePerHour;
 
-    public String location;
+    @ElementCollection(fetch = FetchType.EAGER)
+    public List<DiscountByHour> discountByHours = new ArrayList<>();
 
-    public Instant createdAt;
+    public String location;
 
     @OneToMany
     public List<Booking> bookings = new ArrayList<>();
@@ -46,6 +51,10 @@ public class CatListing {
 
     public String breed;
 
+    public String color;
+
+    public Integer weight;
+
     public LocalDate bornAt;
 
     public Boolean sex;
@@ -53,6 +62,8 @@ public class CatListing {
     public float averageRating;
 
     public int likeCount;
+
+    public Instant createdAt;
 
     public void addReview(Review review){
         reviews.add(review);
@@ -77,4 +88,14 @@ public class CatListing {
         }
         averageRating = ((float) sum) / reviews.size();
     }
+
+    public List<Review> getReviews(){
+        return reviews;
+    }
+
+    @Embeddable
+    public record DiscountByHour(int hourAbove, int discount){ }
+
+    @Embeddable
+    public record CatProperty(String title, String value){ }
 }

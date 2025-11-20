@@ -18,9 +18,6 @@ public class Booking {
     @OneToOne
     public User renter;
 
-    @OneToOne
-    public User owner;
-
     public Instant startDate;
 
     public Instant endDate;

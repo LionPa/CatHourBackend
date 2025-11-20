@@ -15,4 +15,6 @@ public interface UserRepository extends JpaRepository<User, UUID> {
     boolean existsByEmail(String email);
 
     long countByLikesContains(CatListing likes);
+
+    boolean existsByIdAndCats(UUID id, List<CatListing> cats);
 }

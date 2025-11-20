@@ -7,6 +7,7 @@ import jakarta.validation.constraints.NotNull;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.List;
 
 public record CreateCatListingDTO(
         // TODO Photos
@@ -17,8 +18,12 @@ public record CreateCatListingDTO(
         String location,
         String catName,
         String breed,
+        String color,
+        Integer weight,
         LocalDate bornAt,
-        Boolean sex
+        Boolean sex,
+        List<CatListing.DiscountByHour> discountByHour,
+        List<CatListing.CatProperty> catProperties
 ) {
     public CatListing createCatListing(User owner) {
         CatListing catListing = new CatListing();
@@ -30,9 +35,14 @@ public record CreateCatListingDTO(
         catListing.location = location;
         catListing.catName = catName;
         catListing.breed = breed;
+        catListing.color = color;
+        catListing.weight = weight;
         catListing.bornAt = bornAt;
         catListing.sex = sex;
         catListing.createdAt = Instant.now();
+
+        if (discountByHour != null) catListing.discountByHours.addAll(discountByHour);
+        if (catProperties != null) catListing.catProperties.addAll(catProperties);
 
         return catListing;
     }

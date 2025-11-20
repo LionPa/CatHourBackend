@@ -1,5 +1,6 @@
 package io.lionpa.cathour.services;
 
+import io.lionpa.cathour.dto.CatListingDTO;
 import io.lionpa.cathour.dto.CatListingPreviewDTO;
 import io.lionpa.cathour.dto.CreateCatListingDTO;
 import io.lionpa.cathour.dto.MyCatListingPreviewDTO;
@@ -18,9 +19,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 import static io.lionpa.cathour.util.Response.*;
 import static io.lionpa.cathour.util.StringUtil.isBlank;
@@ -122,5 +121,32 @@ public class CatListingService {
 
         syncOffset++;
         if (syncOffset >= SYNC_DIVISION) syncOffset = 0;
+    }
+
+    @Transactional
+    public Response<CatListingDTO> getCatListing(
+            Authentication authentication,
+            UUID uuid
+    ) {
+        boolean showLikes = false;
+        if (authentication != null) {
+
+            User user = ((User) authentication.getPrincipal());
+
+            user = userRepository.findById(user.id)
+                    .orElseThrow();
+
+            if (repository.existsByUuidAndOwner(uuid, user)) {
+                showLikes = true;
+            }
+        }
+
+        Optional<CatListing> catListing = repository.findById(uuid);
+
+        if (catListing.isEmpty()) return badRequest("Объявление не найдено");
+
+        return ok(new CatListingDTO(catListing.get(), showLikes));
+
+
     }
 }
